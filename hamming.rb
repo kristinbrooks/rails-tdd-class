@@ -1,8 +1,7 @@
 #!/usr/bin/envy ruby
 
-=begin
-Write your code for the 'Hamming' exercise in this file. Make the tests in
-`hamming_test.rb` pass.
-To get started with TDD, see the `README.md` file in your
-`ruby/hamming` directory.
-=end
+class Hamming
+  def self.compute(dna_1_string, dna_2_string)
+    0
+  end
+end

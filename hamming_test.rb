@@ -53,11 +53,11 @@ class HammingTest < Minitest::Test
     assert_equal 0, Hamming.compute('', '')
   end
 
-  # def test_disallow_first_strand_longer
-  #   assert_raises(ArgumentError) {Hamming.compute('AATG', 'AAA')}
-  # end
-  #
-  # def test_disallow_second_strand_longer
-  #   assert_raises(ArgumentError) {Hamming.compute('ATA', 'AGTG')}
-  # end
+  def test_disallow_first_strand_longer
+    assert_raises(ArgumentError) {Hamming.compute('AATG', 'AAA')}
+  end
+
+  def test_disallow_second_strand_longer
+    assert_raises(ArgumentError) {Hamming.compute('ATA', 'AGTG')}
+  end
 end

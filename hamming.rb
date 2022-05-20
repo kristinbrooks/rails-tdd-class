@@ -1,3 +1,5 @@
+#!/usr/bin/envy ruby
+
 =begin
 Write your code for the 'Hamming' exercise in this file. Make the tests in
 `hamming_test.rb` pass.

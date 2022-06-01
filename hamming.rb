@@ -1,10 +1,12 @@
 module BioRubyCorp
   class Hamming
     def self.compute(dna_1_string, dna_2_string)
-      @dna_1 = Genetics::DNAStrand.new(dna_1_string)
-      @dna_2 = Genetics::DNAStrand.new(dna_2_string)
       begin
+        @dna_1 = Genetics::DNAStrand.new(dna_1_string)
+        @dna_2 = Genetics::DNAStrand.new(dna_2_string)
         InformationTheory.hamming_distance(@dna_1.to_s, @dna_2.to_s)
+      rescue Genetics::WrongNucleotide
+        raise ArgumentError
       rescue InformationTheory::StringsAreNotEqual
         raise ArgumentError
       end
@@ -33,9 +35,11 @@ module BioRubyCorp
   end
 
   module Genetics
+    class WrongNucleotide < StandardError; end
+
     class DNAStrand
       def initialize(dna_string)
-        raise ArgumentError unless dna_string.chars.all? { |char| %w[A T C G].include?(char) }
+        raise WrongNucleotide unless dna_string.chars.all? { |char| %w[A T C G].include?(char) }
         @dna_string = dna_string
       end
 

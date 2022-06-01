@@ -1,8 +1,8 @@
 module BioRubyCorp
   class Hamming
     def self.compute(dna_1_string, dna_2_string)
-      @dna_1 = Genetics::Strand.new(dna_1_string)
-      @dna_2 = Genetics::Strand.new(dna_2_string)
+      @dna_1 = Genetics::DNAStrand.new(dna_1_string)
+      @dna_2 = Genetics::DNAStrand.new(dna_2_string)
       begin
         InformationTheory.hamming_distance(@dna_1.to_s, @dna_2.to_s)
       rescue InformationTheory::StringsAreNotEqual
@@ -19,22 +19,23 @@ module BioRubyCorp
 
   class DNAStrand
     def initialize(dna_string)
-      raise ArgumentError if ! dna_string.chars.all? {|char| ['A', 'T', 'C', 'G'].include?(char)}
+      raise ArgumentError unless dna_string.chars.all? { |char| %w[A T C G].include?(char) }
       @dna_string = dna_string
     end
 
     def count(nucleotide_char)
-      @dna_string.chars.count {|char| char == nucleotide_char}
+      @dna_string.chars.count {|char| char.eql?(nucleotide_char)}
     end
 
     def histogram
-      Hash[['A', 'T', 'C', 'G'].map {|char| [char,count(char)]}]
+      Hash[%w[A T C G].map {|char| [char, count(char)]}]
     end
   end
 
   module Genetics
-    class Strand
+    class DNAStrand
       def initialize(dna_string)
+        raise ArgumentError unless dna_string.chars.all? { |char| %w[A T C G].include?(char) }
         @dna_string = dna_string
       end
 

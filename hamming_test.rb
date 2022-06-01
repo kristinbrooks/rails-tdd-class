@@ -4,6 +4,10 @@ require 'minitest/autorun'
 require_relative 'hamming'
 
 class HammingTest < Minitest::Test
+  # These commented things would be needed if I had mutant
+  # def self.cover_expression
+  #   "BioRubyCorp"
+  # end
 
   def test_identical_strands
     assert_equal 0, Hamming.compute('A', 'A')

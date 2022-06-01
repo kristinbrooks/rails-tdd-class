@@ -1,32 +1,42 @@
-class Hamming
-  def self.compute(dna_1_string, dna_2_string)
-    @dna_strand_1 = Genetics::Strand.new(dna_1_string)
-    @dna_strand_2 = Genetics::Strand.new(dna_2_string)
-    raise ArgumentError if !@dna_strand_1.length_equal?(@dna_strand_2)
-    @dna_strand_1.nucleotides_chars.zip(@dna_strand_2.nucleotides_chars).count { |l, r| !l.eql?(r) }
+module BioRubyCorp
+  class Hamming
+    def self.compute(dna_1_string, dna_2_string)
+      @dna_strand_1 = Genetics::Strand.new(dna_1_string)
+      @dna_strand_2 = Genetics::Strand.new(dna_2_string)
+      InformationTheory.hamming_distance(@dna_strand_1.to_s, @dna_strand_2.to_s)
+    end
+  end
+
+  module Genetics
+    class Strand
+      def initialize(dna_string)
+        @dna_string = dna_string
+      end
+
+      def to_s
+        @dna_string
+      end
+
+      def length
+        @dna_string.length
+      end
+
+      def length_equal?(other_strand)
+        length.equal?(other_strand.length)
+      end
+
+      def nucleotides_chars
+        @dna_string.chars
+      end
+    end
+  end
+
+  module InformationTheory
+    def self.hamming_distance(string_1, string_2)
+      raise ArgumentError if !string_1.length.equal?(string_2.length)
+      string_1.chars.zip(string_2.chars).count { |l, r| !l.eql?(r) }
+    end
   end
 end
 
-module Genetics
-  class Strand
-    def initialize(dna_string)
-      @dna_string = dna_string
-    end
-
-    def length
-      @dna_string.length
-    end
-
-    def length_equal?(other_strand)
-      @dna_string.length.equal?(other_strand.length)
-    end
-
-    def nucleotides_chars
-      @dna_string.chars
-    end
-  end
-end
-
-module InformationTheory
-
-end
+Hamming = BioRubyCorp::Hamming

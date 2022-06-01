@@ -11,6 +11,22 @@ module BioRubyCorp
     end
   end
 
+  class Nucleotide
+    def self.from_dna(dna_string)
+      DNAStrand.new(dna_string)
+    end
+  end
+
+  class DNAStrand
+    def initialize(dna_string)
+      @dna_string = dna_string
+    end
+
+    def count(nucleotide_char)
+      @dna_string.chars.count{|char| char == nucleotide_char}
+    end
+  end
+
   module Genetics
     class Strand
       def initialize(dna_string)
@@ -34,3 +50,4 @@ module BioRubyCorp
 end
 
 Hamming = BioRubyCorp::Hamming
+Nucleotide = BioRubyCorp::Nucleotide

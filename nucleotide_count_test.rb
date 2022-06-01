@@ -19,31 +19,29 @@ class NucleotideTest < MiniTest::Test
 
   def test_counts_a_nucleotide_only_once
     dna = Nucleotide.from_dna('CGATTGGG')
-    dna.count('T')
-    dna.count('T')
     assert_equal 2, dna.count('T')
   end
 
-  # def test_empty_dna_strand_has_no_nucleotides
-  #   expected = {'A' => 0, 'T' => 0, 'C' => 0, 'G' => 0}
-  #   assert_equal expected, Nucleotide.from_dna('').histogram
-  #   end
-  #
-  # def test_repetitive_sequence_has_only_guanosine
-  #   expected = {'A' => 0, 'T' => 0, 'C' => 0, 'G' => 8}
-  #   assert_equal expected, Nucleotide.from_dna('GGGGGGGG').histogram
-  # end
-  #
-  # def test_counts_all_nucleotides
-  #   s = 'AGCTTTTCATTCTGACTGCAACGGGCAATATGTCTCTGTGTGGATTAAAAAAAGAGTGTCTGATAGCAGC'
-  #   dna = Nucleotide.from_dna(s)
-  #   expected = {'A' => 20, 'T' => 21, 'C' => 17, 'G' => 12}
-  #   assert_equal expected, dna.histogram
-  # end
-  #
-  # def test_validates_dna
-  #   assert_raises ArgumentError do
-  #     Nucleotide.from_dna('JOHNNYAPPLESEED')
-  #   end
-  # end
+  def test_empty_dna_strand_has_no_nucleotides
+    expected = {'A' => 0, 'T' => 0, 'C' => 0, 'G' => 0}
+    assert_equal expected, Nucleotide.from_dna('').histogram
+    end
+
+  def test_repetitive_sequence_has_only_guanosine
+    expected = {'A' => 0, 'T' => 0, 'C' => 0, 'G' => 8}
+    assert_equal expected, Nucleotide.from_dna('GGGGGGGG').histogram
+  end
+
+  def test_counts_all_nucleotides
+    s = 'AGCTTTTCATTCTGACTGCAACCCCCCCAATATGTCTCTGTGTATTAAAAAAAGAGTGTCTGATAGCAGC'
+    dna = Nucleotide.from_dna(s)
+    expected = {'A' => 20, 'T' => 21, 'C' => 17, 'G' => 12}
+    assert_equal expected, dna.histogram
+  end
+
+  def test_validates_dna
+    assert_raises ArgumentError do
+      Nucleotide.from_dna('JOHNNYAPPLESEED')
+    end
+  end
 end

@@ -21,16 +21,19 @@ module BioRubyCorp
 
   class DNAStrand
     def initialize(dna_string)
-      raise ArgumentError unless dna_string.chars.all? { |char| %w[A T C G].include?(char) }
-      @dna_string = dna_string
+      begin
+        @dna_strand = Genetics::DNAStrand.new(dna_string)
+      rescue Genetics::WrongNucleotide
+        raise ArgumentError
+      end
     end
 
     def count(nucleotide_char)
-      @dna_string.chars.count {|char| char.eql?(nucleotide_char)}
+      @dna_strand.count(nucleotide_char)
     end
 
     def histogram
-      Hash[%w[A T C G].map {|char| [char, count(char)]}]
+      @dna_strand.histogram
     end
   end
 
@@ -45,6 +48,14 @@ module BioRubyCorp
 
       def to_s
         @dna_string
+      end
+
+      def count(nucleotide_char)
+        @dna_string.chars.count {|char| char.eql?(nucleotide_char)}
+      end
+
+      def histogram
+        Hash[%w[A T C G].map {|char| [char, count(char)]}]
       end
     end
   end
